@@ -19,4 +19,9 @@ public class UserGroup {
         this.id = id;
     }
 
+    public void setUsername(String username) {
+    }
+
+    public void setUserGroup(String group) {
+    }
 }
