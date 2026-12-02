@@ -20,4 +20,5 @@ public class InvoiceBean implements Serializable {
     public void setUserIds(Set<Long> userIds){
         this.userIds= userIds;
     }
+
 }
