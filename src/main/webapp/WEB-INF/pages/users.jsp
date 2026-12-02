@@ -17,7 +17,7 @@
             <div class="row">
                 <div class="col">
                     <label>
-                        <input type="checkbox" name="user_id" value="${user.id}"/>
+                        <input type="checkbox" name="user_ids" value="${user.id}"/>
                     </label>
 
 
