@@ -3,7 +3,7 @@ package com.parking.parkinglot.entities;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "user_group")
+@Table(name = "usergroups")
 public class UserGroup {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -20,8 +20,10 @@ public class UserGroup {
     }
 
     public void setUsername(String username) {
+        this.username=username;
     }
 
     public void setUserGroup(String group) {
+        this.userGroup=userGroup;
     }
 }
