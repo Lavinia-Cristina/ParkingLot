@@ -21,6 +21,7 @@ public class Car {
     @JoinColumn(name = "owner_id", nullable = false)
     private User owner;
 
+
     public User getOwner() {
         return owner;
     }
