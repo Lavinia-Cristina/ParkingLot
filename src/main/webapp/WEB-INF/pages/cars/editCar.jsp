@@ -12,7 +12,8 @@
         <div class="row">
             <div class="col-md-6 mb-3">
                 <label for="license_plate">License Plate</label>
-                <input type="text" class="form-control" id="license_plate" name="license_plate" placeholder="" value="${car.licensePlate}"
+                <input type="text" class="form-control" id="license_plate" name="license_plate" placeholder=""
+                       value="${car.licensePlate}"
                        required>
                 <div class="invalid-feedback">
                     License Plate is required.
@@ -23,7 +24,8 @@
         <div class="row">
             <div class="col-md-6 mb-3">
                 <label for="parking_spot">Parking Spot</label>
-                <input type="text" class="form-control" id="parking_spot" name="parking_spot" placeholder="" value="${car.parkingSpot}"
+                <input type="text" class="form-control" id="parking_spot" name="parking_spot" placeholder=""
+                       value="${car.parkingSpot}"
                        required>
                 <div class="invalid-feedback">
                     Parking Spot is required.
@@ -45,8 +47,8 @@
                 </div>
             </div>
         </div>
-<hr class="mb-4">
-        <input  type="hidden" name="car_id" value="${car.id}">
+        <hr class="mb-4">
+        <input type="hidden" name="car_id" value="${car.id}">
 
         <button class="w-100 btn btn-primary btn-lg" type="submit">Save</button>
     </form>

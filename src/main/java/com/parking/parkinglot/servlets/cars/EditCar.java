@@ -11,6 +11,7 @@ import jakarta.servlet.annotation.*;
 
 import java.io.IOException;
 import java.util.List;
+
 @ServletSecurity(value = @HttpConstraint(rolesAllowed = {"WRITE_CARS"}))
 @WebServlet(name = "EditCar", value = "/EditCar")
 public class EditCar extends HttpServlet {
@@ -30,7 +31,7 @@ public class EditCar extends HttpServlet {
 
         Long carId = Long.parseLong(request.getParameter("id"));
         CarDto car = carsBean.findById(carId);
-        request.setAttribute("car",car);
+        request.setAttribute("car", car);
 
 
         request.getRequestDispatcher("/WEB-INF/pages/cars/editCar.jsp").forward(request, response);

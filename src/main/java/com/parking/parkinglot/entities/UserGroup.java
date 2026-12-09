@@ -11,6 +11,7 @@ public class UserGroup {
     private Long id;
     private String username;
     private String userGroup;
+
     public Long getId() {
         return id;
     }
@@ -20,10 +21,10 @@ public class UserGroup {
     }
 
     public void setUsername(String username) {
-        this.username=username;
+        this.username = username;
     }
 
     public void setUserGroup(String group) {
-        this.userGroup=userGroup;
+        this.userGroup = userGroup;
     }
 }

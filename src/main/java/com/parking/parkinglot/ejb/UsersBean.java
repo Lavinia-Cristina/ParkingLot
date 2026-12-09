@@ -18,8 +18,8 @@ import java.util.logging.Logger;
 
 @Stateless
 public class UsersBean {
-@Inject
-        PasswordBean passwordBean;
+    @Inject
+    PasswordBean passwordBean;
     private static final Logger LOG = Logger.getLogger(UsersBean.class.getName());
 
     @PersistenceContext
@@ -55,6 +55,7 @@ public class UsersBean {
         entityManager.persist(newUser);
         assignGroupsToUser(username, groups);
     }
+
     private void assignGroupsToUser(String username, Collection<String> groups) {
         LOG.info("assignGroupsToUser");
         for (String group : groups) {
@@ -64,11 +65,11 @@ public class UsersBean {
             entityManager.persist(userGroup);
         }
     }
-    public Collection<String> findUsernamesByUserIds (Collection<Long> userIds){
+
+    public Collection<String> findUsernamesByUserIds(Collection<Long> userIds) {
         List<String> usernames = entityManager.createQuery("SELECT u.username FROM User u WHERE u.id IN :userIds", String.class).setParameter("userIds", userIds).getResultList();
         return usernames;
     }
-
 
 
 }

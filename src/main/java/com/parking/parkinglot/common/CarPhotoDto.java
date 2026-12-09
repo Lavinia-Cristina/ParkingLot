@@ -23,10 +23,10 @@ public class CarPhotoDto {
         return id;
     }
 
-    public CarPhotoDto(Long id, String fileName, String fileType, byte[] fileContent){
+    public CarPhotoDto(Long id, String fileName, String fileType, byte[] fileContent) {
         this.id = id;
         this.fileName = fileName;
         this.fileType = fileType;
-        this.fileContent= fileContent;
+        this.fileContent = fileContent;
     }
 }

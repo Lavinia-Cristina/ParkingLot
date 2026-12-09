@@ -48,7 +48,8 @@ public class CarsBean {
 
 
     }
-    public void createCar(String licensePlate, String parkingSpot, Long userId){
+
+    public void createCar(String licensePlate, String parkingSpot, Long userId) {
         LOG.info("create car");
 
         Car car = new Car();
@@ -73,27 +74,27 @@ public class CarsBean {
         );
     }
 
-    public void updateCar(Long carId, String licensePlate, String parkingSpot, Long ownerId){
+    public void updateCar(Long carId, String licensePlate, String parkingSpot, Long ownerId) {
         LOG.info("updateCar");
-        if(carId == null){
-    return;
+        if (carId == null) {
+            return;
 
-    }
-    User newOwner =entityManager.find(User.class, ownerId);
+        }
+        User newOwner = entityManager.find(User.class, ownerId);
         Car car = entityManager.find(Car.class, carId);
         car.setLicensePlate(licensePlate);
         car.setParkingSpot(parkingSpot);
 
-        if(!newOwner.equals(car.getOwner())){
+        if (!newOwner.equals(car.getOwner())) {
             car.setOwner(newOwner);
             newOwner.getCars().add(car);
         }
 
     }
 
-    public void deleteCarsByIds(Collection<Long> carIds){
+    public void deleteCarsByIds(Collection<Long> carIds) {
         LOG.info("deleteCarsById");
-        for(Long carId :carIds){
+        for (Long carId : carIds) {
             Car car = entityManager.find(Car.class, carId);
             entityManager.remove(car);
         }
@@ -113,6 +114,7 @@ public class CarsBean {
         photo.setCar(car);
         entityManager.persist(photo);
     }
+
     public CarPhotoDto findPhotoByCarId(Integer carId) {
         List<CarPhoto> photos = entityManager
                 .createQuery("SELECT p FROM CarPhoto p where p.car.id = :id", CarPhoto.class)
