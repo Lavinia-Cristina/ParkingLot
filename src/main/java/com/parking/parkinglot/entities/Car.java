@@ -1,6 +1,7 @@
 package com.parking.parkinglot.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "cars")
@@ -42,7 +43,6 @@ public class Car {
         this.owner = owner;
     }
 
-    // Getters și Setters
     public Long getId() {
         return id;
     }
@@ -51,6 +51,8 @@ public class Car {
         this.id = id;
     }
 
+    @Size(min=6, max=9)
+    @Column(unique = true, nullable = false,length = 9)
     public String getLicensePlate() {
         return licensePlate;
     }
@@ -58,7 +60,8 @@ public class Car {
     public void setLicensePlate(String licensePlate) {
         this.licensePlate = licensePlate;
     }
-
+    @Size(min=10, max=20)
+    @Column(unique = true, nullable = false,length = 9)
     public String getParkingSpot() {
         return parkingSpot;
     }

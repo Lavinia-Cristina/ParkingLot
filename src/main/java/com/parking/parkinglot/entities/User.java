@@ -1,6 +1,7 @@
 package com.parking.parkinglot.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,6 +44,8 @@ public class User {
         this.cars = cars;
     }
 
+    @Email
+    @Column(unique = true, nullable = false, length = 40)
     public String getEmail() {
         return email;
     }
@@ -51,6 +54,8 @@ public class User {
         this.email = email;
     }
 
+    @Basic
+    @Column(unique = true, nullable = false, length = 40)
     public String getUsername() {
         return username;
 
